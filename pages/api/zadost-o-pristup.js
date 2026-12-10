@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { LEGAL_DOCUMENT_VERSION } from "../../lib/legalDocuments";
 import { consumePublicRateLimit } from "../../lib/server/publicRateLimit";
 import { sendRegistrationEmail } from "../../lib/server/registrationEmailProvider";
+import { isSchoolCustomer, licensePlanLabel } from "../../lib/pricing";
 import {
   isOnboardingTestEmailAllowed,
   isUuid,
@@ -21,11 +22,6 @@ function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || "").trim());
 }
 
-const LICENSE_PLANS = {
-  paid_monthly: "Měsíční fakturace – 1 990 Kč bez DPH měsíčně (12 měsíců)",
-  paid_annual: "Roční fakturace – 23 880 Kč bez DPH za 12 měsíců",
-  classroom_free_12m: "12 měsíců zdarma – učebna ARCHIMEDES",
-};
 
 const CUSTOMER_TYPES = {
   obec: {
@@ -174,7 +170,7 @@ function buildApplicantEmail({
 
       <div style="margin-top:20px;">
         <p style="margin:0 0 8px;"><strong>Objednatel:</strong> ${escapeHtml(organization)} (${escapeHtml(customer.label)})</p>
-        <p style="margin:0 0 8px;"><strong>Varianta:</strong> ${escapeHtml(LICENSE_PLANS[licensePlan])}</p>
+        <p style="margin:0 0 8px;"><strong>Varianta:</strong> ${escapeHtml(licensePlanLabel(licensePlan, customer.key))}</p>
         <p style="margin:0 0 8px;"><strong>Doba:</strong> ${escapeHtml(termLabel)}</p>
         <p style="margin:0 0 8px;"><strong>VOP:</strong> verze ${LEGAL_DOCUMENT_VERSION}</p>
         <p style="margin:0 0 8px;"><strong>DPA:</strong> verze ${LEGAL_DOCUMENT_VERSION}</p>
@@ -200,7 +196,7 @@ děkujeme za Váš zájem o ARCHIMEDES Live.
 Vaši objednávku jsme v pořádku přijali ke kontrole.
 
 Objednatel: ${organization} (${customer.label})
-Varianta: ${LICENSE_PLANS[licensePlan]}
+Varianta: ${licensePlanLabel(licensePlan, customer.key)}
 Doba: ${termLabel}
 VOP: verze ${LEGAL_DOCUMENT_VERSION} (${SITE_URL}/vop)
 DPA: verze ${LEGAL_DOCUMENT_VERSION} (${SITE_URL}/dpa)
@@ -268,7 +264,7 @@ Typ zákazníka:
 ${customer.label}
 
 Varianta:
-${LICENSE_PLANS[cleanLicensePlan]}
+${licensePlanLabel(cleanLicensePlan, customer.key)}
 
 VOP / DPA:
 verze ${LEGAL_DOCUMENT_VERSION}
@@ -306,7 +302,7 @@ ${createdAt}
 
           <p><strong>ID:</strong> ${escapeHtml(String(leadId))}</p>
           <p><strong>Typ zákazníka:</strong> ${escapeHtml(customer.label)}</p>
-          <p><strong>Varianta:</strong> ${escapeHtml(LICENSE_PLANS[cleanLicensePlan])}</p>
+          <p><strong>Varianta:</strong> ${escapeHtml(licensePlanLabel(cleanLicensePlan, customer.key))}</p>
           <p><strong>VOP / DPA:</strong> verze ${LEGAL_DOCUMENT_VERSION}</p>
           <p><strong>Jméno:</strong> ${escapeHtml(cleanName)}</p>
           <p><strong>Funkce:</strong> ${escapeHtml(cleanRole || "-")}</p>
@@ -420,8 +416,12 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Vyberte prosím obec, školu nebo spolek." });
     }
 
-    if (!LICENSE_PLANS[cleanLicensePlan]) {
-      return res.status(400).json({ error: "Vyberte prosím variantu licence." });
+    if (!licensePlanLabel(cleanLicensePlan, customer.key)) {
+      return res.status(400).json({
+        error: isSchoolCustomer(customer.key)
+          ? "Samostatná škola objednává roční licenci za 12 000 Kč bez DPH. Vyberte prosím tuto variantu."
+          : "Vyberte prosím variantu licence.",
+      });
     }
 
     if (cleanLicensePlan === "classroom_free_12m" && !["obec", "skola"].includes(customer.key)) {
@@ -543,7 +543,7 @@ export default async function handler(req, res) {
 
     const requestHeader = "Typ žádosti: standardní přístup";
     const organizationTypeLine = `Typ zákazníka: ${customer.label}`;
-    const licensePlanLine = `Požadovaná varianta: ${LICENSE_PLANS[cleanLicensePlan]}`;
+    const licensePlanLine = `Požadovaná varianta: ${licensePlanLabel(cleanLicensePlan, customer.key)}`;
     const termsLine = `VOP přijaty: ano (verze ${LEGAL_DOCUMENT_VERSION}, ${createdAt})`;
     const dpaLine = `DPA přijata: ano (verze ${LEGAL_DOCUMENT_VERSION}, ${createdAt})`;
     const contractFormationLine =

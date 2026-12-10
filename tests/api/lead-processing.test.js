@@ -213,7 +213,7 @@ describe("authoritative lead processing", () => {
       table: "organizations",
       values: expect.objectContaining({
         requested_license_plan: "paid_annual",
-        terms_version: "2026-08-11",
+        terms_version: "2026-12-10",
       }),
     });
 
@@ -248,7 +248,7 @@ describe("authoritative lead processing", () => {
       })
     );
     expect(leadInsert?.rows[0].note).toContain(
-      "DPA přijata: ano (verze 2026-08-11"
+      "DPA přijata: ano (verze 2026-12-10"
     );
     expect(leadInsert?.rows[0].note).toContain(
       "Smlouva vzniká až písemným přijetím objednávky poskytovatelem."
