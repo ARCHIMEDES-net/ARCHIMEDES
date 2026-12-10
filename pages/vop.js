@@ -74,10 +74,10 @@ export default function VopPage() {
       <h2>4. Cena, DPH a fakturace</h2>
       <p>
         Standardní cena jednoho programu pro obec nebo spolek činí{" "}
-        <strong>1 990 Kč bez DPH za každý měsíc</strong>. Cena programu pro
-        samostatnou školu činí <strong>12 000 Kč bez DPH za dvanáct
-        měsíců</strong> a hradí se najednou. K ceně se připočítává DPH v
-        zákonné výši.
+        <strong>1 990 Kč bez DPH za každý měsíc</strong>. K této ceně se
+        připočítává DPH v zákonné výši. Cena programu pro samostatnou školu
+        činí <strong>12 000 Kč včetně DPH za dvanáct měsíců</strong> ode dne
+        aktivace a hradí se najednou.
       </p>
       <p>
         Obec nebo spolek si může zvolit měsíční fakturaci, nebo úhradu celé

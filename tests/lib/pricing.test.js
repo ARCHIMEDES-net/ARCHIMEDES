@@ -6,7 +6,7 @@ describe("ceník programu", () => {
     expect(isSchoolCustomer("skola")).toBe(true);
     expect(isSchoolCustomer("school")).toBe(true);
     expect(Object.keys(licensePlansFor("skola"))).toEqual(["paid_annual", "classroom_free_12m"]);
-    expect(licensePlanLabel("paid_annual", "skola")).toContain("12 000 Kč bez DPH");
+    expect(licensePlanLabel("paid_annual", "skola")).toContain("12 000 Kč včetně DPH");
     expect(licensePlanLabel("paid_monthly", "skola")).toBe("");
   });
 

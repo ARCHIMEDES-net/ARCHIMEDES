@@ -3,7 +3,7 @@
 ## Neměnné produktové zásady
 
 - ARCHIMEDES Live je jeden program. Obec a spolek: 1 990 Kč bez DPH měsíčně.
-  Samostatná škola: 12 000 Kč bez DPH za 12 měsíců, placeno najednou
+  Samostatná škola: 12 000 Kč včetně DPH za 12 měsíců, placeno najednou
   (od 10. 12. 2026, ceny jsou v `lib/pricing.js`).
 - Zákazník může zvolit měsíční režim, dvanáct měsíců placených najednou
   nebo – pouze u ověřené obce s učebnou ARCHIMEDES – prvních 12 měsíců zdarma.

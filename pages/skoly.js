@@ -70,7 +70,7 @@ const steps = [
   {
     number: "01",
     title: "Škola si zvolí způsob zapojení",
-    text: "Může využít program své aktivní partnerské obce, nebo si celý ARCHIMEDES Live objednat samostatně za 12 000 Kč bez DPH na 12 měsíců.",
+    text: "Může využít program své aktivní partnerské obce, nebo si celý ARCHIMEDES Live objednat samostatně za 12 000 Kč včetně DPH na 12 měsíců.",
   },
   {
     number: "02",
@@ -280,10 +280,10 @@ export default function SkolyPage() {
           <div className="mx-auto max-w-[1180px] px-5">
             <SectionEyebrow>Program od ledna 2027</SectionEyebrow>
             <h2 className="max-w-3xl text-[clamp(34px,4vw,50px)] font-[950] leading-[1.03] tracking-[-0.045em] text-navy-900">
-              32 živých hodin ročně, ve kterých děti pracují
+              32 živých vysílání ročně, ve kterých děti pracují
             </h2>
             <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600">
-              Každé vysílání je připravená hodina: odborník naživo, otázky dětí,
+              Každé vysílání trvá zhruba 40 minut a vejde se do jedné vyučovací hodiny: odborník naživo, otázky dětí,
               úkoly během vysílání a pracovní list. Hodinu vede učitel. Termíny
               znáte dopředu a pokud se třída nemůže připojit, pustí si záznam.
             </p>
@@ -399,7 +399,7 @@ export default function SkolyPage() {
                 Chcete zapojit svou školu?
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
-                Celý program pro školu stojí 12 000 Kč bez DPH za 12 měsíců.
+                Celý program pro školu stojí 12 000 Kč včetně DPH za 12 měsíců.
                 Pokud už je vaše obec v ARCHIMEDES Live aktivní,
                 centrální tým může školu po ověření propojit s její licencí bez
                 samostatného předplatného.
