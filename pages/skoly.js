@@ -357,8 +357,8 @@ export default function SkolyPage() {
                 Chcete zapojit svou školu?
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
-                Celý program stojí 1 990 Kč bez DPH měsíčně při objednávce na 12
-                měsíců. Pokud už je vaše obec v ARCHIMEDES Live aktivní,
+                Celý program pro školu stojí 12 000 Kč bez DPH za 12 měsíců.
+                Pokud už je vaše obec v ARCHIMEDES Live aktivní,
                 centrální tým může školu po ověření propojit s její licencí bez
                 samostatného předplatného.
               </p>

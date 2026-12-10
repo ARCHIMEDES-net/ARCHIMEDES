@@ -62,7 +62,7 @@ export default function PlatformInquiryPage() {
         </div> : <>
           <h1 className="mt-4 text-3xl font-black leading-tight text-navy-900 sm:text-4xl">Proberme, jak může ARCHIMEDES Live fungovat u vás.</h1>
           <p className="mt-4 leading-relaxed text-slate-700">Ozveme se vám a společně projdeme možnosti zapojení školy, spolků nebo seniorů. Odesláním nevzniká objednávka ani závazek k platbě.</p>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">Venkovní učebnu nepotřebujete. Pravidelný program stojí 1 990 Kč bez DPH měsíčně při objednávce na 12 měsíců. Tady si jej zatím neobjednáváte.</p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600">Venkovní učebnu nepotřebujete. Pravidelný program stojí pro obec nebo spolek 1 990 Kč bez DPH měsíčně při objednávce na 12 měsíců, pro samostatnou školu 12 000 Kč bez DPH za 12 měsíců. Tady si jej zatím neobjednáváte.</p>
           {error && <p ref={feedback} tabIndex={-1} role="alert" className="mt-5 rounded-xl bg-red-50 p-4 text-red-800">{error}</p>}
           <form onSubmit={submit} className="mt-7 grid gap-5" aria-busy={saving}>
             <div hidden aria-hidden="true"><input name="company" value={form.company} onChange={change} tabIndex={-1} autoComplete="off" /></div>

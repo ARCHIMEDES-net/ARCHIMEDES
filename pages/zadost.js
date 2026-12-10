@@ -12,6 +12,7 @@ import { Select } from "../components/ui/select";
 import { Label } from "../components/ui/label";
 import { Alert } from "../components/ui/alert";
 import { LEGAL_DOCUMENT_VERSION } from "../lib/legalDocuments";
+import { isSchoolCustomer, licensePlansFor } from "../lib/pricing";
 
 import { trackConversion } from "../lib/conversionAnalytics";
 
@@ -80,15 +81,13 @@ export default function ZadostPage() {
       trackConversion("platform_order_start");
     }
     const { name, value } = event.target;
-    setForm((current) => ({
-      ...current,
-      [name]: value,
-      ...(name === "type" &&
-      !["obec", "skola"].includes(value) &&
-      current.licensePlan === "classroom_free_12m"
-        ? { licensePlan: "paid_monthly" }
-        : {}),
-    }));
+    setForm((current) => {
+      const next = { ...current, [name]: value };
+      if (name === "type" && !licensePlansFor(value)[next.licensePlan]) {
+        next.licensePlan = isSchoolCustomer(value) ? "paid_annual" : "paid_monthly";
+      }
+      return next;
+    });
   }
 
   async function submitForm(event) {
@@ -118,7 +117,7 @@ export default function ZadostPage() {
       };
 
       if (!CUSTOMER_TYPES[payload.type]) throw new Error("Vyberte prosím, koho chcete zapojit.");
-      if (!["paid_monthly", "paid_annual", "classroom_free_12m"].includes(payload.licensePlan)) {
+      if (!licensePlansFor(payload.type)[payload.licensePlan]) {
         throw new Error("Vyberte prosím variantu licence.");
       }
       if (payload.licensePlan === "classroom_free_12m" && !["obec", "skola"].includes(payload.type)) {
@@ -167,7 +166,7 @@ export default function ZadostPage() {
         <title>Zapojit obec, školu nebo spolek | ARCHIMEDES Live</title>
         <meta
           name="description"
-          content="Objednejte program ARCHIMEDES Live pro obec, školu nebo spolek za 1 990 Kč bez DPH měsíčně na 12 měsíců."
+          content="Objednejte program ARCHIMEDES Live pro obec, školu nebo spolek. Obec a spolek 1 990 Kč bez DPH měsíčně, samostatná škola 12 000 Kč bez DPH za rok."
         />
       </Head>
       <main className="mx-auto max-w-[760px] px-4 py-10">
@@ -180,9 +179,10 @@ export default function ZadostPage() {
                 Chci zapojit obec, školu nebo spolek
               </h1>
               <p className="mb-5 mt-3 text-[17px] leading-relaxed text-muted">
-                Jeden společný program stojí 1 990 Kč bez DPH měsíčně (objednávka
+                Pro obec a spolek stojí program 1 990 Kč bez DPH měsíčně (objednávka
                 na 12 měsíců, celkem 23 880 Kč bez DPH). Měsíční fakturace nemění délku objednávky. Platbu lze fakturovat měsíčně nebo za všech 12
-                měsíců najednou. Smlouva vznikne až písemným přijetím objednávky
+                měsíců najednou. Samostatná škola platí 12 000 Kč bez DPH za 12
+                měsíců. Smlouva vznikne až písemným přijetím objednávky
                 společností EduVision po jejím ověření.
               </p>
 
@@ -215,17 +215,13 @@ export default function ZadostPage() {
                 <div>
                   <Label htmlFor="licensePlan">Varianta licence*</Label>
                   <Select id="licensePlan" name="licensePlan" required value={form.licensePlan} onChange={updateField}>
-                    <option value="paid_monthly">
-                      Měsíční fakturace – 1 990 Kč bez DPH/měsíc
-                    </option>
-                    <option value="paid_annual">
-                      Roční fakturace – 23 880 Kč bez DPH za 12 měsíců
-                    </option>
-                    {["obec", "skola"].includes(form.type) ? (
-                      <option value="classroom_free_12m">
-                        12 měsíců zdarma – učebna ARCHIMEDES
-                      </option>
-                    ) : null}
+                    {Object.entries(licensePlansFor(form.type))
+                      .filter(([plan]) => plan !== "classroom_free_12m" || ["obec", "skola"].includes(form.type))
+                      .map(([plan, label]) => (
+                        <option key={plan} value={plan}>
+                          {label}
+                        </option>
+                      ))}
                   </Select>
                 </div>
 
