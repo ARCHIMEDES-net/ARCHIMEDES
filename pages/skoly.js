@@ -39,7 +39,7 @@ const benefits = [
   {
     icon: BookOpen,
     title: "Materiály a záznamy",
-    text: "Je-li u pořadu k dispozici pracovní list nebo zveřejněný záznam, učitel jej najde v portálu.",
+    text: "Ke každému vysílání je připravený pracovní list. Pracovní list i záznam vysílání učitel najde v portálu.",
   },
 ];
 
@@ -56,11 +56,20 @@ const categories = [
   { icon: BookOpen, title: "Čtenářský klub" },
 ];
 
+const yearProgram = [
+  { title: "Wellbeing naživo", who: "Kristýna Sekaninová, odborná garantka Mgr. Marcela Belicová", grades: "2. stupeň", count: "10×", text: "10 navazujících témat: vztahy, emoce, sebevědomí, život online" },
+  { title: "Finanční gramotnost", who: "Krystyna Pyszková a Money Monsters", grades: "3.–5. ročník", count: "5×", text: "úkoly s penězi z běžného života" },
+  { title: "Kritické myšlení a AI", who: "Michal Špitálník", grades: "6.–9. ročník", count: "4×", text: "jak funguje umělá inteligence a jak ověřovat informace" },
+  { title: "Zoo Praha naživo", who: "chovatelé Zoo Praha", grades: "1. stupeň", count: "4×", text: "pozorování zvířat přímo z výběhů a otázky chovatelům" },
+  { title: "Angličtina naživo", who: "hosté ze zahraničí", grades: "5.–9. ročník", count: "4×", text: "angličtina v rozhovoru se skutečným hostem" },
+  { title: "Kariérní poradenství", who: "Karolína Kopincová", grades: "7.–9. ročník", count: "5×", text: "živě představuje jednotlivá povolání, děti se ptají" },
+];
+
 const steps = [
   {
     number: "01",
     title: "Škola si zvolí způsob zapojení",
-    text: "Může využít program své aktivní partnerské obce, nebo si celý ARCHIMEDES Live objednat samostatně za stejnou jednotnou cenu.",
+    text: "Může využít program své aktivní partnerské obce, nebo si celý ARCHIMEDES Live objednat samostatně za 12 000 Kč bez DPH na 12 měsíců.",
   },
   {
     number: "02",
@@ -70,7 +79,7 @@ const steps = [
   {
     number: "03",
     title: "Na vhodný pořad přijde pozvánka",
-    text: "Učitel najde vysílání v portálu a připojí třídu jedním kliknutím. Žáci pořad sledují společně a podle formátu se mohou ptát hosta.",
+    text: "Učitel najde vysílání v portálu a připojí třídu jedním kliknutím. Žáci se ptají hosta, plní úkoly během vysílání a pracují s pracovním listem.",
   },
 ];
 
@@ -79,8 +88,8 @@ const practicalFacts = [
   "přístup pro všechny zapojené učitele školy",
   "použití na počítači, projektoru nebo interaktivní tabuli",
   "pozvánky podle témat vybraných konkrétním učitelem",
-  "pracovní listy a navazující materiály, jsou-li u pořadu připravené",
-  "zveřejněné záznamy dostupné v neveřejném archivu",
+  "pracovní list ke každému vysílání",
+  "záznamy vysílání v neveřejném archivu pro pozdější použití",
 ];
 
 const schoolFaqs = [
@@ -92,7 +101,7 @@ const schoolFaqs = [
   {
     question: "Jak živé vysílání ve škole probíhá?",
     answer:
-      "Učitel otevře pořad v portálu a promítne jej třídě na projektoru nebo interaktivní tabuli. Vysílání je moderované a podle konkrétního formátu mohou žáci reagovat nebo pokládat hostovi otázky.",
+      "Učitel otevře pořad v portálu a promítne jej třídě na projektoru nebo interaktivní tabuli. Hodinu vede učitel, odborník se připojuje naživo. Žáci se ptají hosta, plní úkoly během vysílání a výsledky zpracují v pracovním listu. Nejde o pasivní sledování.",
   },
   {
     question: "Jaké technické vybavení škola potřebuje?",
@@ -102,12 +111,12 @@ const schoolFaqs = [
   {
     question: "Mohou učitelé využívat také archiv pořadů?",
     answer:
-      "Ano. Pokud je u pořadu zveřejněný záznam, najdou jej přihlášení učitelé v neveřejném archivu. Díky tomu mohou vhodný obsah zařadit do výuky také později podle aktuálních potřeb třídy.",
+      "Ano. Záznam vysílání najdou přihlášení učitelé v neveřejném archivu. Pokud se třída nemůže připojit v termínu, pustí si záznam jindy a pracovní list použije stejně.",
   },
   {
     question: "Jsou k vysílání připravené pracovní listy?",
     answer:
-      "U vybraných pořadů připravujeme pracovní listy nebo další navazující materiály. Pokud jsou k dispozici, učitel je najde u konkrétního vysílání v portálu.",
+      "Ano. Ke každému vysílání je připravený pracovní list, takže učitel má hotovou hodinu od úvodu po shrnutí. Najde jej u konkrétního vysílání v portálu.",
   },
   {
     question: "Je pro sledování programu nutná venkovní učebna ARCHIMEDES?",
@@ -128,7 +137,7 @@ export default function SkolyPage() {
         <title>Živý program pro školy | ARCHIMEDES Live</title>
         <meta
           name="description"
-          content="Živé vstupy s odborníky, témata z praxe, pracovní listy a záznamy pro základní školy zapojené do ARCHIMEDES Live."
+          content="Živé hodiny s odborníky pro základní školy: wellbeing, finanční gramotnost, AI, angličtina, kariérní poradenství a Zoo Praha. Pracovní list ke každému vysílání."
         />
         <script
           type="application/ld+json"
@@ -266,6 +275,38 @@ export default function SkolyPage() {
           </div>
         </section>
 
+        <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
+          <div className="mx-auto max-w-[1180px] px-5">
+            <SectionEyebrow>Program od ledna 2027</SectionEyebrow>
+            <h2 className="max-w-3xl text-[clamp(34px,4vw,50px)] font-[950] leading-[1.03] tracking-[-0.045em] text-navy-900">
+              32 živých hodin ročně, ve kterých děti pracují
+            </h2>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600">
+              Každé vysílání je připravená hodina: odborník naživo, otázky dětí,
+              úkoly během vysílání a pracovní list. Hodinu vede učitel. Termíny
+              znáte dopředu a pokud se třída nemůže připojit, pustí si záznam.
+            </p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {yearProgram.map((item) => (
+                <article key={item.title} className="rounded-[22px] border border-slate-200 bg-[#f8fbfd] p-6">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="text-lg font-black text-navy-900">{item.title}</h3>
+                    <span className="text-sm font-black text-brand">{item.count}</span>
+                  </div>
+                  <p className="mt-1 text-sm font-bold text-slate-500">{item.grades}</p>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{item.text}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-500">{item.who}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-6 text-sm leading-relaxed text-slate-600">
+              Navíc Čtenářský klub Magnesia Litera, Tvořivé dílny a Science ON.
+              Pro 1. stupeň připravujeme Angličtinu pro nejmenší, Zeptej se
+              vědce, Kam autobus nedojede a Bezpečně.
+            </p>
+          </div>
+        </section>
+
         <SchoolBroadcastGallery />
 
         <section className="bg-[#f3f7fb] py-16 sm:py-20">
@@ -285,9 +326,9 @@ export default function SkolyPage() {
                 Hotový formát, který učitel snadno zařadí do hodiny
               </h2>
               <p className="mt-5 text-base leading-relaxed text-slate-600">
-                ARCHIMEDES připraví téma, hosta, moderaci i technické vysílání.
-                Učitel pracuje se svou třídou a podle konkrétního pořadu může
-                využít také navazující materiál nebo zveřejněný záznam.
+                ARCHIMEDES připraví téma, hosta, moderaci, technické vysílání
+                i pracovní list. Učitel vede hodinu se svou třídou a pokud se
+                termín nehodí, může využít záznam.
               </p>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
                 Nejde jen o pasivní video. Hodnotou je živé setkání s člověkem,
