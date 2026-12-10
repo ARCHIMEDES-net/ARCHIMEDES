@@ -179,7 +179,7 @@ const PAGE_SEO = {
   "/zadost": {
     title: "Zapojit obec, školu nebo spolek | ARCHIMEDES Live",
     description:
-      "Objednejte program ARCHIMEDES Live pro obec, školu nebo spolek. Obec a spolek 1 990 Kč bez DPH měsíčně, samostatná škola 12 000 Kč bez DPH za rok.",
+      "Objednejte program ARCHIMEDES Live pro obec, školu nebo spolek. Obec a spolek 1 990 Kč bez DPH měsíčně, samostatná škola 12 000 Kč včetně DPH za rok.",
     image: "/ucebna-komunita.webp",
     imageWidth: 700,
     imageHeight: 467,

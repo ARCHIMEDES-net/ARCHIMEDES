@@ -166,7 +166,7 @@ export default function ZadostPage() {
         <title>Zapojit obec, školu nebo spolek | ARCHIMEDES Live</title>
         <meta
           name="description"
-          content="Objednejte program ARCHIMEDES Live pro obec, školu nebo spolek. Obec a spolek 1 990 Kč bez DPH měsíčně, samostatná škola 12 000 Kč bez DPH za rok."
+          content="Objednejte program ARCHIMEDES Live pro obec, školu nebo spolek. Obec a spolek 1 990 Kč bez DPH měsíčně, samostatná škola 12 000 Kč včetně DPH za rok."
         />
       </Head>
       <main className="mx-auto max-w-[760px] px-4 py-10">
@@ -181,7 +181,7 @@ export default function ZadostPage() {
               <p className="mb-5 mt-3 text-[17px] leading-relaxed text-muted">
                 Pro obec a spolek stojí program 1 990 Kč bez DPH měsíčně (objednávka
                 na 12 měsíců, celkem 23 880 Kč bez DPH). Měsíční fakturace nemění délku objednávky. Platbu lze fakturovat měsíčně nebo za všech 12
-                měsíců najednou. Samostatná škola platí 12 000 Kč bez DPH za 12
+                měsíců najednou. Samostatná škola platí 12 000 Kč včetně DPH za 12
                 měsíců. Smlouva vznikne až písemným přijetím objednávky
                 společností EduVision po jejím ověření.
               </p>

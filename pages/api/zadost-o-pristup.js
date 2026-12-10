@@ -419,7 +419,7 @@ export default async function handler(req, res) {
     if (!licensePlanLabel(cleanLicensePlan, customer.key)) {
       return res.status(400).json({
         error: isSchoolCustomer(customer.key)
-          ? "Samostatná škola objednává roční licenci za 12 000 Kč bez DPH. Vyberte prosím tuto variantu."
+          ? "Samostatná škola objednává roční licenci za 12 000 Kč včetně DPH. Vyberte prosím tuto variantu."
           : "Vyberte prosím variantu licence.",
       });
     }
