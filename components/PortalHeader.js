@@ -45,7 +45,8 @@ export default function PortalHeader({ title = "", activeSection = "" }) {
   const [organizations, setOrganizations] = useState(() => cachedHeaderAccess?.organizations || []);
   const [switchingOrganization, setSwitchingOrganization] = useState(false);
   const [organizationSwitchError, setOrganizationSwitchError] = useState("");
-  const [isMobile, setIsMobile] = useState(false);
+  // Portál se vykresluje až na klientovi (RequireAuth), proto lze šířku zjistit hned a obsah neposkočí.
+  const [isMobile, setIsMobile] = useState(() => typeof window !== "undefined" && window.innerWidth <= 1100);
   const [menuOpen, setMenuOpen] = useState(false);
   const [unreadNotificationCount, setUnreadNotificationCount] = useState(0);
   const [operationalCount, setOperationalCount] = useState(0);
@@ -325,7 +326,7 @@ export default function PortalHeader({ title = "", activeSection = "" }) {
         })}
       </nav>
     </>}
-    {!isPlatformAdmin && path === "/portal" && !isMobile ? <PwaInstallDiscovery /> : null}
+    {!isPlatformAdmin && path === "/portal" ? <PwaInstallDiscovery /> : null}
     {(!isMobile || path === "/portal/novinky") && <PwaBadgePrompt unreadCount={unreadNotificationCount} />}
   </>;
 }
