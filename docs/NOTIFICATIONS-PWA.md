@@ -1,5 +1,13 @@
 # PWA a notifikace ARCHIMEDES Live
 
+## Mobilní pilot od 14. 12. 2026
+
+Následující původní plán popisuje stav před pilotem. Osobní push funguje samostatně od hromadné fronty. Pouze aktivní správci platformy mohou v profilu registrovat vlastní zařízení a požádat o test. Endpoint POST /api/mobile-push kontroluje účet, aktivní roli, souhlas a vlastnictví zařízení. Test je omezen na jeden pokus za minutu a zařízení. Přijetí poskytovatelem nedokládá zobrazení na telefonu.
+
+GET /api/mobile-push s CRON_SECRET kontroluje každé dvě minuty publikované pořady v následujících deseti minutách. Posílá jen osobní připomínky podle event_reminder_subscriptions a zapnutého push_enabled na zařízeních správců. Neodesílá e-mail ani zprávy cílovým skupinám. Záznam v notification_deliveries vzniká před odesláním. Při chybě není automatický opakovaný pokus. Neplatné registrace (404/410) se odstraňují. Zrušení odběru v profilu se vztahuje pouze na aktuální zařízení. Při odhlášení z menu se aplikace pokusí odběr odstranit.
+
+Pro vypnutí pilotu odstraňte ARCHIMEDES_PUSH_PRIVATE a NEXT_PUBLIC_VAPID_PUBLIC_KEY z produkčního prostředí a nasaďte novou verzi. Před rozšířením ověřte přijetí na uzamčeném iPhonu a Androidu, otevření správného detailu, zrušení připomínky i odhlášení. Soukromý klíč patří pouze na server.
+
 ## Cíl
 
 Uživatel má na jednom místě vidět, co je nového, a může si zapnout připomenutí konkrétního vysílání. PWA umožňuje instalaci webu na plochu telefonu a zobrazení počtu nepřečtených novinek na ikoně; externí push zprávy zůstávají vypnuté. Přístupové e-maily k vysílání nadále zajišťuje WebMeeting.

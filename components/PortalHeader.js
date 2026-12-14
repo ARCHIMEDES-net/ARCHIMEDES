@@ -1,3 +1,4 @@
+import { House, CalendarDays, Bookmark, PlaySquare, Bell } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/router";
@@ -175,6 +176,16 @@ export default function PortalHeader({ title = "", activeSection = "" }) {
     try {
       cachedHeaderAccess = null;
       void syncAppBadge(0);
+      if (navigator.serviceWorker && "PushManager" in window) {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          const sub = await reg?.pushManager.getSubscription();
+          if (sub) {
+            await supabase.from("push_subscriptions").delete().eq("endpoint",sub.endpoint);
+            await sub.unsubscribe();
+          }
+        } catch { /* Signing out must still work when offline. */ }
+      }
       await supabase.auth.signOut();
     } finally {
       router.push("/login");
@@ -277,7 +288,7 @@ export default function PortalHeader({ title = "", activeSection = "" }) {
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
       <div className="mx-auto max-w-[1280px] px-4 py-3">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/portal" aria-label="ARCHIMEDES Live – portál" className="shrink-0"><Image src={LOGO_SRC} alt="ARCHIMEDES Live" width={842} height={130} priority className="h-auto w-[185px]" /></Link>
+          <Link href="/portal" aria-label="ARCHIMEDES Live – portál" className="shrink-0"><Image src={LOGO_SRC} alt="ARCHIMEDES Live" width={842} height={130} priority className="h-auto w-[155px] sm:w-[185px]" /></Link>
           {isMobile ? <button type="button" aria-expanded={menuOpen} aria-label={menuOpen ? "Zavřít menu" : "Otevřít menu"} onClick={() => setMenuOpen(!menuOpen)} className="flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 font-bold"><MenuIcon open={menuOpen} /> Menu</button> :
             <nav aria-label="Hlavní navigace" className="flex items-center gap-1">
               {mainLinks.map(navLink)}
@@ -286,7 +297,7 @@ export default function PortalHeader({ title = "", activeSection = "" }) {
               <PortalMenu label="Můj účet" active={path === "/portal/muj-profil"}>{accountLinks}</PortalMenu>
             </nav>}
         </div>
-        {!loadingRole ? <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-sm text-slate-600">
+        {!loadingRole && (!isMobile || menuOpen) ? <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-sm text-slate-600">
           {isPlatformAdmin ? <><span className="font-semibold">Správce platformy</span><Link href="/portal/admin/organizace" className="inline-flex min-h-11 items-center rounded-xl border border-slate-200 px-3 font-bold text-navy-900">Vyhledat školu, obec nebo organizaci →</Link></> : <div className="flex min-w-0 flex-wrap items-center gap-2"><span>Vaše organizace:</span>{organizationSwitcher || <strong className="break-words">{activeOrganization?.name || "Osobní účet"}</strong>}</div>}
         </div> : null}
         {isMobile && menuOpen ? <nav aria-label="Mobilní navigace" className="mt-3 grid max-h-[65dvh] gap-1 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2" onClick={(event) => { if (event.target.closest("a")) setMenuOpen(false); }}>
@@ -298,7 +309,23 @@ export default function PortalHeader({ title = "", activeSection = "" }) {
         </nav> : null}
       </div>
     </header>
-    {!isPlatformAdmin && path === "/portal" ? <PwaInstallDiscovery /> : null}
-    <PwaBadgePrompt unreadCount={unreadNotificationCount} />
+    {isMobile && !adminArea && !menuOpen && <>
+      <style jsx global>{`
+        body {--portal-dock: calc(68px + env(safe-area-inset-bottom));padding-bottom:calc(80px + env(safe-area-inset-bottom)) !important}
+        html {scroll-padding-bottom:calc(85px + env(safe-area-inset-bottom))}
+        @media (max-height:420px) { .portal-dock { display:none !important } }
+      `}</style>
+      <nav aria-label="Rychlá navigace" style={{paddingBottom:"env(safe-area-inset-bottom)"}} className="portal-dock fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white py-1 shadow-[0_-3px_15px_#0f172a0a]">
+        {[[House,"Domů","/portal"],[CalendarDays,"Program","/portal/kalendar"],[Bookmark,"Uložené","/portal/ulozene"],[PlaySquare,"Archiv","/portal/archiv"],[Bell,"Novinky","/portal/novinky"]].map(([Icon,label,href])=>{
+          const active=path===href;
+          return <Link key={href} href={href} aria-current={active?"page":undefined} className={cn("relative flex min-h-14 flex-col items-center justify-center gap-1 text-[11px] font-bold",active?"text-red-700":"text-slate-600")}>
+            <Icon size={22} strokeWidth={active?2.6:1.8} aria-hidden/>{label}
+            {href==="/portal/novinky" && unreadNotificationCount>0 && <span className="absolute left-1/2 top-0 ml-1 rounded-full bg-red-700 px-1.5 text-white">{Math.min(99,unreadNotificationCount)}</span>}
+          </Link>;
+        })}
+      </nav>
+    </>}
+    {!isPlatformAdmin && path === "/portal" && !isMobile ? <PwaInstallDiscovery /> : null}
+    {(!isMobile || path === "/portal/novinky") && <PwaBadgePrompt unreadCount={unreadNotificationCount} />}
   </>;
 }

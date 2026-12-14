@@ -298,6 +298,7 @@ function UdalostDetailContent() {
   const [isAttending, setIsAttending] = useState(false);
   const [attendeeCount, setAttendeeCount] = useState(0);
   const [attendeeError, setAttendeeError] = useState("");
+  const [shareStatus,setShareStatus]=useState("");
   const [reminderLoading, setReminderLoading] = useState(false);
   const [reminderSaving, setReminderSaving] = useState(false);
   const [reminderEnabled, setReminderEnabled] = useState(false);
@@ -750,7 +751,7 @@ function UdalostDetailContent() {
             {!isAttending && starts && starts.getTime()>Date.now() ? (
               <label className="mt-3 flex items-start gap-2 text-sm text-slate-700">
                 <input type="checkbox" checked={remindOnAttendance} onChange={(event)=>setRemindOnAttendance(event.target.checked)} disabled={reminderLoading || attendeeSaving} className="mt-1" />
-                <span>Připomenout vysílání den a 30 minut před začátkem. E-mail dostanete, pokud jej máte povolený v nastavení upozornění.</span>
+                <span>Uložit pořad do připomínek. Způsob upozornění si zvolíte v profilu.</span>
               </label>
             ) : null}
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -913,6 +914,13 @@ function UdalostDetailContent() {
               </button>
             ) : null}
 
+            <button type="button" className="min-h-11 rounded-xl border border-slate-200 px-4 font-bold" onClick={async()=>{
+              const url=window.location.origin+"/portal/udalost/"+row.id;
+              try {
+                if(navigator.share) await navigator.share({title:row.title,url});
+                else {await navigator.clipboard.writeText(url);setShareStatus("Odkaz zkopírován");}
+              } catch(error){if(error.name!=="AbortError") setShareStatus("Odkaz se nepodařilo sdílet");}
+            }}>{shareStatus||"Sdílet pořad"}</button>
             <Link
               href={backNavigation.href}
               className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300"
@@ -932,7 +940,7 @@ function UdalostDetailContent() {
 
           {!isArchive && reminderEnabled ? (
             <div className="mt-3 text-sm text-slate-600">
-              Vysílání máte uložené mezi připomenutími. Způsob upozornění nastavíte v Mém profilu.
+              Vysílání máte uložené mezi připomenutími. <Link className="font-bold underline" href="/portal/muj-profil#telefon">Nastavit upozornění</Link>
             </div>
           ) : null}
           {reminderError ? <div className="mt-3 text-sm text-red-700">{reminderError}</div> : null}

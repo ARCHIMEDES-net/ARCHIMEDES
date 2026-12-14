@@ -38,13 +38,9 @@ describe("PWA contract", () => {
     expect(fs.existsSync(path.join(process.cwd(), "public/pwa-icon-maskable-512.png"))).toBe(true);
   });
 
-  it("corrects a standalone launch restored at the portal dashboard", () => {
-    const registration = source("components/PwaRegistration.js");
-    expect(registration).toContain('PWA_START_PATH = "/portal/novinky"');
-    expect(registration).toContain("window.navigator.standalone === true");
-    expect(registration).toContain('matchMedia?.("(display-mode: standalone)")');
-    expect(registration).toContain('pathname === "/portal"');
-    expect(registration).toContain("router.replace(PWA_START_PATH)");
+  it("keeps the personal dashboard and notification deep links on standalone launch", () => {
+    expect(source("pages/aplikace.js")).toContain('router.replace("/portal")');
+    expect(source("components/PwaRegistration.js")).not.toContain("router.replace");
   });
 
   it("returns unauthenticated PWA users to the requested portal page", () => {

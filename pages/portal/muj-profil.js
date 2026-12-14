@@ -125,6 +125,7 @@ export default function MujProfilPage() {
   const [channelPreferences, setChannelPreferences] = useState(
     DEFAULT_NOTIFICATION_CHANNEL_PREFERENCES
   );
+  const [pilot,setPilot]=useState(false);
   const [pushSupported, setPushSupported] = useState(false);
   const [pushSubscribed, setPushSubscribed] = useState(false);
   const [pushBusy, setPushBusy] = useState(false);
@@ -154,6 +155,8 @@ export default function MujProfilPage() {
       if (!user) throw new Error("Uživatel není přihlášen.");
 
       setUserId(user.id);
+      const admin=await supabase.rpc("is_admin");
+      setPilot(admin.data===true && !admin.error);
       setEmail(user.email || "");
       setFullName(
         user.user_metadata?.full_name ||
@@ -358,7 +361,10 @@ export default function MujProfilPage() {
       try {
         const registration = await navigator.serviceWorker.ready;
         const subscription = await registration.pushManager.getSubscription();
-        if (mounted) setPushSubscribed(Boolean(subscription));
+        if (subscription && userId) {
+          const {data}=await supabase.from("push_subscriptions").select("id").eq("profile_id",userId).eq("endpoint",subscription.endpoint).maybeSingle();
+          if(mounted) setPushSubscribed(Boolean(data));
+        }
       } catch (error) {
         console.error("muj-profil push state error:", error);
       }
@@ -369,7 +375,25 @@ export default function MujProfilPage() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [userId]);
+
+  useEffect(()=>{
+    if(!loading && window.location.hash==="#telefon") document.getElementById("telefon")?.scrollIntoView();
+  },[loading]);
+
+  async function testDevice() {
+    setPushBusy(true);setPushMessage("");setPushError("");
+    try {
+      const reg=await navigator.serviceWorker.getRegistration();
+      const sub=await reg?.pushManager.getSubscription();
+      const {data:{session}}=await supabase.auth.getSession();
+      if(!sub || !session) throw new Error();
+      const response=await fetch("/api/mobile-push",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+session.access_token},body:JSON.stringify({endpoint:sub.endpoint})});
+      if(!response.ok || !(await response.json()).accepted) throw new Error();
+      setPushMessage("Služba přijala zkušební zprávu. Zkontrolujte oznámení na tomto zařízení.");
+    } catch {setPushError("Test se nezdařil. Zkontrolujte povolení oznámení a zkuste to za minutu znovu.");}
+    finally {setPushBusy(false);}
+  }
 
   async function setStoredPushPreference(profileId, enabled) {
     const { error: preferenceError } = await supabase
@@ -393,12 +417,6 @@ export default function MujProfilPage() {
         throw new Error("Tento prohlížeč push oznámení nepodporuje.");
       }
 
-      const {
-        data: { user },
-        error: userError,
-      } = await supabase.auth.getUser();
-      if (userError || !user) throw userError || new Error("Uživatel není přihlášen.");
-
       const permission =
         Notification.permission === "default"
           ? await Notification.requestPermission()
@@ -406,6 +424,12 @@ export default function MujProfilPage() {
       if (permission !== "granted") {
         throw new Error("Oznámení nebyla povolena v nastavení prohlížeče.");
       }
+
+      const {
+        data: { user },
+        error: userError,
+      } = await supabase.auth.getUser();
+      if (userError || !user) throw userError || new Error("Uživatel není přihlášen.");
 
       const registration = await navigator.serviceWorker.ready;
       let subscription = await registration.pushManager.getSubscription();
@@ -425,7 +449,7 @@ export default function MujProfilPage() {
 
       await setStoredPushPreference(user.id, true);
       setPushSubscribed(true);
-      setPushMessage("Toto zařízení je připravené pro budoucí push oznámení.");
+      setPushMessage("Připomínky jsou zapnuté. Vyzkoušejte doručení na tomto zařízení.");
     } catch (error) {
       if (createdSubscription) await createdSubscription.unsubscribe().catch(() => false);
       setPushError(error?.message || "Push oznámení se nepodařilo zapnout.");
@@ -483,7 +507,7 @@ export default function MujProfilPage() {
 
       <main className="min-h-screen bg-slate-50">
         <div className="mx-auto max-w-[980px] px-5 py-8">
-          <Card className="p-7">
+          <Card className="p-3 sm:p-7">
             {showWelcome ? (
               <Alert variant="info" className="mb-5">
                 Heslo máte nastavené. Posledním krokem je profil: zkontrolujte jméno,
@@ -576,10 +600,10 @@ export default function MujProfilPage() {
                   </div>
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
+                <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5">
                   <Label>Jaká upozornění chcete dostávat</Label>
                   <p className="mb-4 text-sm leading-relaxed text-slate-500">
-                    Tyto volby řídí centrum „Co je nového“. E-mail a budoucí push
+                    Tyto volby řídí centrum „Co je nového“. E-mail a oznámení do telefonu
                     se zapínají samostatně, takže vypnutí e-mailu interní novinky nezablokuje.
                   </p>
 
@@ -630,20 +654,21 @@ export default function MujProfilPage() {
                     </div>
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
+                  <div id="telefon" className="mt-3 scroll-mt-24 flex flex-wrap items-center justify-between gap-5 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
                     <div>
                       <div className="flex items-center gap-2 font-bold text-navy-900">
                         <BellRing className="h-4 w-4" aria-hidden="true" /> Push oznámení do telefonu
                       </div>
-                      <p className="mt-1 text-sm leading-relaxed text-slate-500">
-                        {!VAPID_PUBLIC_KEY
-                          ? "Rozhraní je připravené, ale serverový klíč ještě není aktivován. Zatím se nic do telefonu neposílá."
+                      <p className="mt-1 text-sm leading-relaxed text-slate-700">
+                        {!VAPID_PUBLIC_KEY || !pilot
+                          ? "Upozornění na zamčené obrazovce testují správci. Zatím se nic do telefonu neposílá."
+                          : !pushSupported ? "Na iPhonu otevřete aplikaci z plochy. Na Androidu použijte Chrome."
                           : pushSubscribed
-                            ? "Toto zařízení je registrované. Odesílání zůstává vypnuté do kontrolovaného pilotu."
-                            : "Povolení si vyžádáme až po vašem kliknutí. Odesílání zatím zůstává vypnuté."}
+                            ? "Připomeneme uložená vysílání přibližně 10 minut před začátkem. Odhlášením z portálu na tomto zařízení připomínky vypnete."
+                            : "Chcete na tomto zařízení připomenout uložené pořady asi 10 minut před začátkem? Název pořadu může být vidět na zamčené obrazovce."}
                       </p>
                     </div>
-                    <Button
+                    {pilot && VAPID_PUBLIC_KEY && pushSupported && <Button
                       type="button"
                       variant="secondary"
                       size="sm"
@@ -651,7 +676,8 @@ export default function MujProfilPage() {
                       onClick={pushSubscribed ? disablePushNotifications : enablePushNotifications}
                     >
                       {pushBusy ? "Ukládám…" : pushSubscribed ? "Vypnout na tomto zařízení" : "Povolit na tomto zařízení"}
-                    </Button>
+                    </Button>}
+                    {pilot && pushSubscribed && <Button type="button" disabled={pushBusy} onClick={testDevice}>Odeslat zkušební oznámení</Button>}
                   </div>
                   {pushError ? <Alert variant="error" className="mt-3">{pushError}</Alert> : null}
                   {pushMessage ? <Alert variant="success" className="mt-3">{pushMessage}</Alert> : null}
