@@ -42,6 +42,7 @@ const guardedRoutes = [
   ["portal-posts-delete", () => import("../../pages/api/portal-posts-delete"), "GET", "POST"],
   ["portal-posts-update", () => import("../../pages/api/portal-posts-update"), "GET", "POST"],
   ["zadost-o-pristup", () => import("../../pages/api/zadost-o-pristup"), "GET", "POST"],
+  ["zkusebni-vysilani", () => import("../../pages/api/zkusebni-vysilani"), "GET", "POST"],
 ];
 
 const retiredRoutes = [

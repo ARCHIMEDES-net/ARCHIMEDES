@@ -120,6 +120,10 @@ export default function AdminPoptavky() {
           return t === "demo" || isDemoLead(r) || n.includes("demo");
         }
 
+        if (typeFilter === "zkusebni_vysilani") {
+          return t === "zkusebni_vysilani";
+        }
+
         if (typeFilter === "skola") {
           return (
             t.includes("skola") ||
@@ -207,6 +211,7 @@ export default function AdminPoptavky() {
               <option value="all">Vše</option>
               <option value="platform">Platforma – nezávazně</option>
               <option value="demo">Demo</option>
+              <option value="zkusebni_vysilani">Zkušební hodina zdarma</option>
               <option value="obec">Obec</option>
               <option value="skola">Škola</option>
               <option value="spolek">Spolek</option>

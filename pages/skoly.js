@@ -23,8 +23,10 @@ import Footer from "../components/Footer";
 import FaqSection, { createFaqStructuredData } from "../components/FaqSection";
 import SectionEyebrow from "../components/home/SectionEyebrow";
 import SchoolBroadcastGallery from "../components/SchoolBroadcastGallery";
+import SchoolGradePicker from "../components/SchoolGradePicker";
 import { Button } from "../components/ui/button";
 import { serializeJsonLd } from "../lib/safeJsonLd";
+import { SCHOOL_YEAR_PROGRAM } from "../lib/schoolProgram";
 
 const benefits = [
   {
@@ -57,14 +59,6 @@ const categories = [
   { icon: Palette, title: "Tvořivé dílny" },
 ];
 
-const yearProgram = [
-  { title: "Wellbeing naživo", who: "Kristýna Sekaninová, odborná garantka Mgr. Marcela Belicová", grades: "2. stupeň", count: "10×", text: "10 navazujících témat: vztahy, emoce, sebevědomí, život online" },
-  { title: "Finanční gramotnost", who: "Krystyna Pyszková a Money Monsters", grades: "3.–5. ročník", count: "5×", text: "úkoly s penězi z běžného života" },
-  { title: "Kritické myšlení a AI", who: "Michal Špitálník", grades: "6.–9. ročník", count: "4×", text: "jak funguje umělá inteligence a jak ověřovat informace" },
-  { title: "Zoo Praha naživo", who: "chovatelé Zoo Praha", grades: "1. stupeň", count: "4×", text: "pozorování zvířat přímo z výběhů a otázky chovatelům" },
-  { title: "Angličtina naživo", who: "hosté ze zahraničí", grades: "5.–9. ročník", count: "4×", text: "angličtina v rozhovoru se skutečným hostem" },
-  { title: "Kariérní poradenství", who: "Karolína Kopincová", grades: "7.–9. ročník", count: "5×", text: "živě představuje jednotlivá povolání, děti se ptají" },
-];
 
 const steps = [
   {
@@ -163,15 +157,21 @@ export default function SkolyPage() {
                   proč se učí.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Button href="/program#vysilani">
-                    Zobrazit aktuální program
+                  <Button href="/vyzkouseni-zdarma">
+                    Vyzkoušet jednu hodinu zdarma
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
                   <Link
-                    href="#zapojeni-skoly"
+                    href="/zadost?type=skola"
                     className="inline-flex h-12 items-center rounded-full border border-slate-300 bg-white px-5 text-sm font-black text-navy-900"
                   >
-                    Jak zapojit školu
+                    Objednat program pro školu
+                  </Link>
+                  <Link
+                    href="/program#vysilani"
+                    className="inline-flex h-12 items-center px-2 text-sm font-black text-brand underline-offset-4 hover:underline"
+                  >
+                    Aktuální program
                   </Link>
                 </div>
               </div>
@@ -288,11 +288,11 @@ export default function SkolyPage() {
               znáte dopředu a pokud se třída nemůže připojit, pustí si záznam.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {yearProgram.map((item) => (
+              {SCHOOL_YEAR_PROGRAM.map((item) => (
                 <article key={item.title} className="rounded-[22px] border border-slate-200 bg-[#f8fbfd] p-6">
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-lg font-black text-navy-900">{item.title}</h3>
-                    <span className="text-sm font-black text-brand">{item.count}</span>
+                    <span className="text-sm font-black text-brand">{item.count}×</span>
                   </div>
                   <p className="mt-1 text-sm font-bold text-slate-500">{item.grades}</p>
                   <p className="mt-3 text-[15px] leading-relaxed text-slate-700">{item.text}</p>
@@ -305,6 +305,7 @@ export default function SkolyPage() {
               Pro 1. stupeň připravujeme Angličtinu pro nejmenší, Zeptej se
               vědce, Kam autobus nedojede a Bezpečně.
             </p>
+            <SchoolGradePicker />
           </div>
         </section>
 
@@ -405,14 +406,20 @@ export default function SkolyPage() {
                 samostatného předplatného.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Button href="/zadost?type=skola">
-                  Chci program pro školu
+                <Button href="/vyzkouseni-zdarma">
+                  Vyzkoušet jednu hodinu zdarma
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Button>
-                <span className="self-center text-sm leading-relaxed text-slate-500">
-                  Škola zůstává samostatnou organizací s vlastními uživateli a daty.
-                </span>
+                <Link
+                  href="/zadost?type=skola"
+                  className="inline-flex h-12 items-center rounded-full border border-slate-300 bg-white px-5 text-sm font-black text-navy-900"
+                >
+                  Objednat program pro školu
+                </Link>
               </div>
+              <p className="mt-4 text-sm leading-relaxed text-slate-500">
+                Škola zůstává samostatnou organizací s vlastními uživateli a daty.
+              </p>
             </div>
           </div>
         </section>
