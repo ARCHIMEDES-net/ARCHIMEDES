@@ -4,10 +4,10 @@ import { consumePublicRateLimit } from "../../lib/server/publicRateLimit";
 import { normalizeGrade, programForGrade } from "../../lib/schoolProgram";
 
 // Žádost učitele o vyzkoušení jednoho živého vysílání zdarma.
-// Ukládá se do tabulky leads s typem "zkusebni_vysilani", aby se dala
-// v administraci poptávek odlišit od ostatních poptávek.
+// Tabulka leads povoluje jen pevné typy, proto se ukládá jako "demo"
+// a od ostatních poptávek ji odlišuje source_path "/vyzkouseni-zdarma".
 
-export const TRIAL_LEAD_TYPE = "zkusebni_vysilani";
+export const TRIAL_LEAD_TYPE = "demo";
 export const TRIAL_SOURCE_PATH = "/vyzkouseni-zdarma";
 const DEFAULT_TRIAL_RECIPIENT = "zuzana.novotna@archimedeslive.com";
 const DUPLICATE_WINDOW_DAYS = 30;
@@ -42,6 +42,7 @@ async function findRecentDuplicate(email) {
     .from("leads")
     .select("id")
     .eq("type", TRIAL_LEAD_TYPE)
+    .eq("source_path", TRIAL_SOURCE_PATH)
     .eq("email", email)
     .gte("created_at", since)
     .limit(1);
