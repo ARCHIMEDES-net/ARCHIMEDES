@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import RequireAuth from "../../components/RequireAuth";
+import MobileProgram from "../../components/MobileProgram";
 import PortalHeader from "../../components/PortalHeader";
 import JoinBroadcastButton from "../../components/JoinBroadcastButton";
 import { getEventStart, getJoinButtonState } from "../../lib/broadcastState";
@@ -91,6 +92,14 @@ function createCalendarHref(event) {
 }
 
 export default function PortalIndex() {
+  const [mobile,setMobile]=useState(false);
+  useEffect(()=>{
+    const mq=window.matchMedia("(max-width: 760px)");
+    const update=()=>setMobile(mq.matches);
+    update();
+    mq.addEventListener("change",update);
+    return ()=>mq.removeEventListener("change",update);
+  },[]);
   const [isAdmin, setIsAdmin] = useState(false);
   const [checkingAdmin, setCheckingAdmin] = useState(true);
 
@@ -393,7 +402,7 @@ export default function PortalIndex() {
             />
           ) : null}
 
-          {!loadingProfileType && featuredEvent ? (
+          {mobile ? <MobileProgram/> : !loadingProfileType && featuredEvent ? (
             <TeacherJoinHero event={featuredEvent} />
           ) : null}
 
@@ -823,6 +832,7 @@ export default function PortalIndex() {
         }
 
         @media (max-width: 760px) {
+          .events-card { display:none; }
           .portal-wrap {
             padding: 16px 12px 42px;
           }
