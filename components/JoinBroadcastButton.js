@@ -70,7 +70,6 @@ export default function JoinBroadcastButton({
   }
 
   async function joinThroughArchimedes() {
-    recordJoin();
     setJoining(true);
     setJoinError("");
     const target = isStandalonePwa() ? null : window.open("", "_blank");
@@ -89,6 +88,8 @@ export default function JoinBroadcastButton({
         throw new Error(payload.error || "Vstup do vysílání se nepodařilo připravit.");
       }
 
+      // Vstup zaznamenáme až ve chvíli, kdy WebMeeting vrátil vstupní odkaz.
+      recordJoin();
       if (target) {
         target.opener = null;
         target.location.replace(payload.url);
