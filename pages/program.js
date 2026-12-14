@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, GraduationCap, Leaf, Radio, School, Users } from 
 import Footer from "../components/Footer";
 import PublicEventCard from "../components/PublicEventCard";
 import PublicPwaPromotion from "../components/PublicPwaPromotion";
+import SchoolProgramPreview from "../components/SchoolProgramPreview";
 import SectionEyebrow from "../components/home/SectionEyebrow";
 import { Button } from "../components/ui/button";
 import {
@@ -172,6 +173,7 @@ export default function ProgramPage({ initialEvents = [], initialReferenceAt }) 
                 <p className="mt-1 text-sm text-slate-600">Potvrzené pořady zde zveřejníme ihned po stanovení termínu.</p>
               </div>
             )}
+            <SchoolProgramPreview />
             {previousEvents.length > 0 && (
               <section aria-labelledby="probehla-vysilani" className="mt-12 border-t border-slate-200 pt-10">
                 <h2 id="probehla-vysilani" className="text-3xl font-black tracking-tight text-navy-900">
