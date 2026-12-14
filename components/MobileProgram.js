@@ -52,7 +52,8 @@ function Entry({ item, hero = false, now }) {
         <Image
           width={64}
           height={80}
-          unoptimized
+          sizes="64px"
+          quality={70}
           alt=""
           loading="lazy"
           src={item.poster_url}
@@ -175,11 +176,14 @@ export default function MobileProgram({ savedOnly = false }) {
       }
     }
     refresh();
-    const timer = setInterval(refresh, 60000);
+    // Data obnovujeme jednou za 5 minut a při návratu do aplikace; odpočet „Za X min“ se přepočítává každou minutu bez dotazů.
+    const timer = setInterval(refresh, 300000);
+    const clock = setInterval(() => setNow(Date.now()), 60000);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       alive = false;
       clearInterval(timer);
+      clearInterval(clock);
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [savedOnly]);
@@ -263,7 +267,7 @@ export default function MobileProgram({ savedOnly = false }) {
           </div>
           {!!recommended.length && (
             <>
-              <h2 className="mt-3 text-xl font-black">Podle vašich zájmů</h2>
+              <h2 className="mt-3 text-xl font-black">Pro vaši skupinu</h2>
               {rows(recommended)}
             </>
           )}

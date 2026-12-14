@@ -59,8 +59,20 @@ const securityHeaders = [
 ];
 
 /** @type {import('next').NextConfig} */
+function supabaseImagePatterns() {
+  try {
+    const { hostname } = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
+    return [{ protocol: "https", hostname, pathname: "/storage/v1/object/public/**" }];
+  } catch (_) {
+    return [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }];
+  }
+}
+
 const nextConfig = {
   poweredByHeader: false,
+  images: {
+    remotePatterns: supabaseImagePatterns(),
+  },
   async headers() {
     return [
       {

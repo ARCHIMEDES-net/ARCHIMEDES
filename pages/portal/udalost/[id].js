@@ -751,7 +751,7 @@ function UdalostDetailContent() {
             {!isAttending && starts && starts.getTime()>Date.now() ? (
               <label className="mt-3 flex items-start gap-2 text-sm text-slate-700">
                 <input type="checkbox" checked={remindOnAttendance} onChange={(event)=>setRemindOnAttendance(event.target.checked)} disabled={reminderLoading || attendeeSaving} className="mt-1" />
-                <span>Uložit pořad do připomínek. Způsob upozornění si zvolíte v profilu.</span>
+                <span>Uložit pořad do připomínek. Před začátkem vás upozorníme v Novinkách a pořad najdete v sekci Uložené.</span>
               </label>
             ) : null}
             <div className="mt-4 flex flex-wrap items-center gap-2">

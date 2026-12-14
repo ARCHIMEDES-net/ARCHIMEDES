@@ -92,7 +92,7 @@ function createCalendarHref(event) {
 }
 
 export default function PortalIndex() {
-  const [mobile,setMobile]=useState(false);
+  const [mobile,setMobile]=useState(()=>typeof window!=="undefined" && window.matchMedia("(max-width: 760px)").matches);
   useEffect(()=>{
     const mq=window.matchMedia("(max-width: 760px)");
     const update=()=>setMobile(mq.matches);
@@ -130,7 +130,9 @@ export default function PortalIndex() {
         if (alive) setCheckingAdmin(false);
       }
 
-      try {
+      // Na mobilu nejbližší vysílání načítá MobileProgram, desktopový seznam by se stahoval zbytečně.
+      const mobileView = window.matchMedia("(max-width: 760px)").matches;
+      if (!mobileView) try {
         setEventsErr("");
         const nowIso = new Date().toISOString();
 
