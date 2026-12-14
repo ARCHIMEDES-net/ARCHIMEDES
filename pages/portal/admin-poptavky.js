@@ -76,7 +76,7 @@ export default function AdminPoptavky() {
 
     const { data, error } = await supabase
       .from("leads")
-      .select("id, created_at, type, organization, contact_name, email, phone, note, status")
+      .select("id, created_at, type, organization, contact_name, email, phone, note, status, source_path")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -121,7 +121,7 @@ export default function AdminPoptavky() {
         }
 
         if (typeFilter === "zkusebni_vysilani") {
-          return t === "zkusebni_vysilani";
+          return norm(r?.source_path) === "/vyzkouseni-zdarma";
         }
 
         if (typeFilter === "skola") {

@@ -74,7 +74,7 @@ describe("trial broadcast request", () => {
 
     const [row] = dependencies.state.inserts[0];
     expect(row).toMatchObject({
-      type: "zkusebni_vysilani",
+      type: "demo",
       organization: "ZŠ Testovací, Hodonín",
       email: "jana@skola.test",
       source_path: "/vyzkouseni-zdarma",
