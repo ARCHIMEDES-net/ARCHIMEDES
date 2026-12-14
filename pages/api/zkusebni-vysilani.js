@@ -11,6 +11,9 @@ export const TRIAL_LEAD_TYPE = "demo";
 export const TRIAL_SOURCE_PATH = "/vyzkouseni-zdarma";
 const DEFAULT_TRIAL_RECIPIENT = "zuzana.novotna@archimedeslive.com";
 const DUPLICATE_WINDOW_DAYS = 30;
+// Dočasná kopie upozornění Antonínovi po dobu Zuzaniny dovolené, končí sama 1. 1. 2027.
+const TEMPORARY_COPY_RECIPIENT = "antonin.koplik@eduvision.cz";
+const TEMPORARY_COPY_UNTIL = Date.parse("2027-01-01T00:00:00+01:00");
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -26,13 +29,14 @@ function within(value, max) {
   return String(value || "").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
-function trialRecipients() {
+function trialRecipients(now = Date.now()) {
   const configured = String(process.env.TRIAL_NOTIFY_TO || DEFAULT_TRIAL_RECIPIENT)
     .split(",")
     .map((item) => item.trim().toLowerCase())
     .filter(isValidEmail);
   const team = String(process.env.MAIL_TO || "").trim().toLowerCase();
   const all = isValidEmail(team) ? [...configured, team] : configured;
+  if (now < TEMPORARY_COPY_UNTIL) all.push(TEMPORARY_COPY_RECIPIENT);
   return [...new Set(all)];
 }
 

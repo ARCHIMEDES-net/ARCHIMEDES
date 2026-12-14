@@ -84,11 +84,13 @@ describe("trial broadcast request", () => {
     expect(row.note).toContain("celkem 9");
 
     const recipients = dependencies.sendRegistrationEmail.mock.calls.map(([arg]) => arg.to);
-    expect(recipients).toEqual([
+    expect(recipients.slice(0, 2)).toEqual([
       "zuzana.novotna@archimedeslive.com",
       "team@example.test",
-      "jana@skola.test",
     ]);
+    expect(recipients.at(-1)).toBe("jana@skola.test");
+    const copyActive = Date.now() < Date.parse("2027-01-01T00:00:00+01:00");
+    expect(recipients.includes("antonin.koplik@eduvision.cz")).toBe(copyActive);
     for (const [arg] of dependencies.sendRegistrationEmail.mock.calls) {
       expect(arg.idempotencyKey).toMatch(/^[A-Za-z0-9:_-]+$/);
     }
