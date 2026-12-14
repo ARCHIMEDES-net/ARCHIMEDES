@@ -129,7 +129,7 @@ export default function SkolyPage() {
   return (
     <>
       <Head>
-        <title>Živý program pro školy | ARCHIMEDES Live</title>
+        <title>Emoce, peníze, umělá inteligence – živý program pro školy | ARCHIMEDES Live</title>
         <meta
           name="description"
           content="Živé hodiny s odborníky pro základní školy: wellbeing, finanční gramotnost, AI, angličtina, kariérní poradenství a Zoo Praha. Pracovní list ke každému vysílání."
@@ -148,13 +148,15 @@ export default function SkolyPage() {
             <div className="flex items-center px-5 py-16 sm:px-10 lg:px-12 lg:py-20">
               <div className="max-w-[610px]">
                 <SectionEyebrow>ARCHIMEDES Live pro školy</SectionEyebrow>
-                <h1 className="text-[clamp(44px,6vw,72px)] font-[950] leading-[0.96] tracking-[-0.055em] text-navy-900">
-                  Živé vstupy, které propojují výuku s reálným světem
+                <h1 className="text-[clamp(38px,4.6vw,58px)] font-[950] leading-[0.98] tracking-[-0.05em] text-navy-900">
+                  Emoce, peníze, umělá&nbsp;inteligence…
+                  <span className="mt-3 block text-[clamp(24px,2.8vw,34px)] font-black leading-[1.12] tracking-[-0.03em] text-brand">
+                    Pomáháme dětem orientovat se v&nbsp;dnešní době
+                  </span>
                 </h1>
                 <p className="mt-6 max-w-[580px] text-lg leading-relaxed text-slate-700 sm:text-xl">
-                  Přinášíme do tříd inspirativní hosty, odborníky a témata
-                  z praxe. Žáci se mohou ptát, hledat souvislosti a lépe chápat,
-                  proč se učí.
+                  Živé workshopy s&nbsp;odborníky přímo ve vaší třídě – s&nbsp;úkoly
+                  a&nbsp;pracovním listem ke každé hodině. Děti aktivně spolupracují.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Button href="/vyzkouseni-zdarma">
