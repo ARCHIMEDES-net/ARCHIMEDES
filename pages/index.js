@@ -307,7 +307,7 @@ export default function Home({ initialEvents = [] }) {
                   Podporujeme to, co už ve vaší obci funguje.
                 </h2>
                 <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">
-                  Program si může objednat obec, spolek nebo samostatná škola. Obec a spolek za 1 990 Kč bez DPH měsíčně, škola za 12 000 Kč včetně DPH na 12 měsíců. Obec jej může zpřístupnit škole i spolkům ve svém území.
+                  Program si může objednat obec, spolek nebo samostatná škola. Obec a spolek za 1 990 Kč bez DPH měsíčně, škola za 12 000 Kč bez DPH na 12 měsíců. Obec jej může zpřístupnit škole i spolkům ve svém území.
                 </p>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">

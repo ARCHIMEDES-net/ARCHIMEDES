@@ -64,7 +64,7 @@ const steps = [
   {
     number: "01",
     title: "Škola si zvolí způsob zapojení",
-    text: "Může využít program své aktivní partnerské obce, nebo si celý ARCHIMEDES Live objednat samostatně za 12 000 Kč včetně DPH na 12 měsíců.",
+    text: "Může využít program své aktivní partnerské obce, nebo si celý ARCHIMEDES Live objednat samostatně za 12 000 Kč bez DPH na 12 měsíců.",
   },
   {
     number: "02",
@@ -400,7 +400,7 @@ export default function SkolyPage() {
                 Chcete zapojit svou školu?
               </h3>
               <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
-                Celý program pro školu stojí 12 000 Kč včetně DPH za 12 měsíců.
+                Celý program pro školu stojí 12 000 Kč bez DPH za 12 měsíců.
                 Pokud už je vaše obec v ARCHIMEDES Live aktivní,
                 centrální tým může školu po ověření propojit s její licencí bez
                 samostatného předplatného.
