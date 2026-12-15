@@ -162,7 +162,7 @@ export default function TrialBroadcastPage() {
                 <Link href="/zadost?type=skola" className="font-bold text-brand underline">
                   Objednat program pro školu
                 </Link>{" "}
-                za 12 000 Kč včetně DPH na 12 měsíců.
+                za 12 000 Kč bez DPH na 12 měsíců.
               </p>
             </>
           )}
