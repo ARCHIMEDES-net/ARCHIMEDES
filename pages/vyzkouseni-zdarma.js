@@ -134,7 +134,7 @@ export default function TrialBroadcastPage() {
                   </Select>
                   {preview.total > 0 && (
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      Pro {preview.grade}. třídu připravujeme {broadcastCountLabel(preview.total)} ročně:{" "}
+                      Pro {preview.grade}. třídu máme {broadcastCountLabel(preview.total)} ročně:{" "}
                       {preview.cycles.map((item) => item.title).join(", ")}.
                     </p>
                   )}

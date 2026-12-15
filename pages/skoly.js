@@ -91,7 +91,7 @@ const schoolFaqs = [
   {
     question: "Pro jaké ročníky je program ARCHIMEDES Live určen?",
     answer:
-      "Program připravujeme pro 1. i 2. stupeň základních škol. U každého vysílání škola vidí doporučenou věkovou skupinu a téma, takže si učitel snadno vybere pořad vhodný pro svou třídu.",
+      "Program je pro 1. i 2. stupeň základních škol. U každého vysílání škola vidí doporučenou věkovou skupinu a téma, takže si učitel snadno vybere pořad vhodný pro svou třídu.",
   },
   {
     question: "Jak živé vysílání ve škole probíhá?",
@@ -280,7 +280,7 @@ export default function SkolyPage() {
 
         <section className="border-t border-slate-200 bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-[1180px] px-5">
-            <SectionEyebrow>Program od ledna 2027</SectionEyebrow>
+            <SectionEyebrow>Celoroční program pro školy</SectionEyebrow>
             <h2 className="max-w-3xl text-[clamp(34px,4vw,50px)] font-[950] leading-[1.03] tracking-[-0.045em] text-navy-900">
               32 živých vysílání ročně, ve kterých děti pracují
             </h2>
@@ -304,8 +304,6 @@ export default function SkolyPage() {
             </div>
             <p className="mt-6 text-sm leading-relaxed text-slate-600">
               Navíc Čtenářský klub Magnesia Litera, Tvořivé dílny a Science ON.
-              Pro 1. stupeň připravujeme Angličtinu pro nejmenší, Zeptej se
-              vědce, Kam autobus nedojede a Bezpečně.
             </p>
             <SchoolGradePicker />
           </div>

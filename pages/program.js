@@ -105,7 +105,7 @@ export default function ProgramPage({ initialEvents = [], initialReferenceAt }) 
                   Živý obsah, který má pokračování v obci
                 </h1>
                 <p className="mt-6 max-w-[560px] text-lg leading-relaxed text-slate-700 sm:text-xl">
-                  Připravujeme konkrétní pořady pro školy, spolky, seniory a
+                  Vysíláme konkrétní pořady pro školy, spolky, seniory a
                   další místní komunity. Lidé se při nich setkávají, ptají se
                   hostů a sdílejí společný zážitek.
                 </p>
@@ -150,7 +150,7 @@ export default function ProgramPage({ initialEvents = [], initialReferenceAt }) 
               <div>
                 <SectionEyebrow>Konkrétní program</SectionEyebrow>
                 <h2 className="max-w-2xl text-[clamp(34px,4vw,50px)] font-[950] leading-[1.03] tracking-[-0.045em] text-navy-900">
-                  Připravovaná vysílání
+                  Nejbližší vysílání
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-slate-600">
@@ -169,7 +169,7 @@ export default function ProgramPage({ initialEvents = [], initialReferenceAt }) 
               </div>
             ) : (
               <div className="mt-8 rounded-[22px] bg-[#f3f7fb] p-7">
-                <strong className="text-navy-900">Nový program právě připravujeme.</strong>
+                <strong className="text-navy-900">Další termíny brzy zveřejníme.</strong>
                 <p className="mt-1 text-sm text-slate-600">Potvrzené pořady zde zveřejníme ihned po stanovení termínu.</p>
               </div>
             )}

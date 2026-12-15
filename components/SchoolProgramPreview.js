@@ -3,22 +3,28 @@ import { ArrowRight } from "lucide-react";
 import { SCHOOL_YEAR_PROGRAM } from "../lib/schoolProgram";
 import { Button } from "./ui/button";
 
-// Přehled připravovaných cyklů pro školy od ledna 2027 (stejné údaje jako leták pro ředitele).
+// Přehled cyklů programu pro školy (stejné údaje jako leták pro ředitele).
 export default function SchoolProgramPreview() {
   const total = SCHOOL_YEAR_PROGRAM.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <section aria-labelledby="program-skoly-2027" className="mt-10 rounded-[26px] border border-slate-200 bg-[#f3f7fb] p-5 sm:p-8">
+    <section aria-labelledby="program-skoly" className="mt-10 rounded-[26px] border border-slate-200 bg-[#f3f7fb] p-5 sm:p-8">
       <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
         <div>
-          <p className="text-xs font-black uppercase tracking-widest text-brand">Připravujeme pro školy od ledna 2027</p>
-          <h3 id="program-skoly-2027" className="mt-2 text-[clamp(26px,3vw,36px)] font-[950] leading-[1.08] tracking-[-0.035em] text-navy-900">
-            {total} živých vysílání s&nbsp;odborníky během 12&nbsp;měsíců
+          <p className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand">
+            <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            </span>
+            Celoroční program pro školy
+          </p>
+          <h3 id="program-skoly" className="mt-2 text-[clamp(26px,3vw,36px)] font-[950] leading-[1.08] tracking-[-0.035em] text-navy-900">
+            {total} živých vysílání s&nbsp;odborníky každý školní rok
           </h3>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-slate-600">
-          Ke každému vysílání pracovní list i záznam. Konkrétní termíny zveřejňujeme
-          postupně a školy je dostanou s předstihem.
+          Ke každému vysílání pracovní list i záznam v archivu. Přihlášené školy
+          dostávají pozvánky na jednotlivá vysílání s předstihem.
         </p>
       </div>
 
@@ -48,9 +54,7 @@ export default function SchoolProgramPreview() {
       </div>
 
       <p className="mt-5 text-sm leading-relaxed text-slate-700">
-        <strong className="text-navy-900">V ceně navíc:</strong> Čtenářský klub Magnesia Litera, Tvořivé dílny a Science ON.{" "}
-        <strong className="text-navy-900">Pro 1. stupeň připravujeme:</strong> Angličtina pro nejmenší, Zeptej se
-        vědce, Kam autobus nedojede a Bezpečně (první mobil, první pomoc, cesta do školy).
+        <strong className="text-navy-900">V ceně navíc:</strong> Čtenářský klub Magnesia Litera, Tvořivé dílny a Science ON.
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
