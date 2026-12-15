@@ -208,7 +208,7 @@ export default function Home({ initialEvents = [] }) {
                   Podpora pro spolky a komunity, které už u vás fungují
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-slate-600">
-                  Připravujeme živá vysílání pro různé oblasti místního života.
+                  Vysíláme živě pro různé oblasti místního života.
                   Každý spolek si vybírá témata, která odpovídají jeho činnosti,
                   a zve na ně své členy.
                 </p>
