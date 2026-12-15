@@ -67,15 +67,12 @@ export default function ProgramPage({ initialEvents = [], initialReferenceAt }) 
   }, []);
 
   const referenceTime = new Date(referenceAt).getTime();
-  const upcomingEvents = events
-    .filter((event) => new Date(event.starts_at).getTime() >= referenceTime)
-    .sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
   const previousEvents = events
     .filter((event) => new Date(event.starts_at).getTime() < referenceTime)
     .sort((a, b) => new Date(b.starts_at) - new Date(a.starts_at));
 
   const eventStructuredData = createPublicEventStructuredData(
-    events,
+    previousEvents,
     "https://www.archimedeslive.com/program"
   );
 
@@ -146,34 +143,9 @@ export default function ProgramPage({ initialEvents = [], initialReferenceAt }) 
 
         <section id="vysilani" className="scroll-mt-24 py-16 sm:py-20">
           <div className="mx-auto max-w-[1180px] px-5">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-              <div>
-                <SectionEyebrow>Konkrétní program</SectionEyebrow>
-                <h2 className="max-w-2xl text-[clamp(34px,4vw,50px)] font-[950] leading-[1.03] tracking-[-0.045em] text-navy-900">
-                  Nejbližší vysílání
-                </h2>
-              </div>
-              <p className="max-w-md text-sm leading-relaxed text-slate-600">
-                Nejbližší vysílání najdete jako první. Proběhlé pořady
-                si můžete prohlédnout níže.
-              </p>
-            </div>
+            <SchoolProgramPreview />
 
             <PublicPwaPromotion compact />
-
-            {upcomingEvents.length ? (
-              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {upcomingEvents.map((event) => (
-                  <PublicEventCard key={event.id} event={event} compact />
-                ))}
-              </div>
-            ) : (
-              <div className="mt-8 rounded-[22px] bg-[#f3f7fb] p-7">
-                <strong className="text-navy-900">Další termíny brzy zveřejníme.</strong>
-                <p className="mt-1 text-sm text-slate-600">Potvrzené pořady zde zveřejníme ihned po stanovení termínu.</p>
-              </div>
-            )}
-            <SchoolProgramPreview />
             {previousEvents.length > 0 && (
               <section aria-labelledby="probehla-vysilani" className="mt-12 border-t border-slate-200 pt-10">
                 <h2 id="probehla-vysilani" className="text-3xl font-black tracking-tight text-navy-900">

@@ -8,25 +8,41 @@ export default function SchoolProgramPreview() {
   const total = SCHOOL_YEAR_PROGRAM.reduce((sum, item) => sum + item.count, 0);
 
   return (
-    <section aria-labelledby="program-skoly" className="mt-10 rounded-[26px] border border-slate-200 bg-[#f3f7fb] p-5 sm:p-8">
-      <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
+    <section aria-labelledby="program-skoly" className="rounded-[26px] border border-slate-200 bg-[#f3f7fb] p-5 sm:p-8">
+      <div className="max-w-4xl">
         <div>
           <p className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-brand">
             <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
             </span>
-            Celoroční program pro školy
+            Živé workshopy s odborníky přímo ve vaší třídě
           </p>
-          <h3 id="program-skoly" className="mt-2 text-[clamp(26px,3vw,36px)] font-[950] leading-[1.08] tracking-[-0.035em] text-navy-900">
-            {total} živých vysílání s&nbsp;odborníky každý školní rok
-          </h3>
+          <h2 id="program-skoly" className="mt-3 text-[clamp(32px,4vw,48px)] font-[950] leading-[1.04] tracking-[-0.045em] text-navy-900">
+            {total} živých interaktivních vysílání s&nbsp;odborníky celý školní rok
+          </h2>
         </div>
-        <p className="max-w-md text-sm leading-relaxed text-slate-600">
-          Ke každému vysílání pracovní list i záznam v archivu. Přihlášené školy
-          dostávají pozvánky na jednotlivá vysílání s předstihem.
+        <p className="mt-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+          Žádné pasivní sledování obrazovky. Odborník se živě připojí do vaší
+          třídy, žáci se ho ptají, plní úkoly během vysílání a výsledky
+          zpracují v&nbsp;pracovním listu. Hodinu vede váš učitel, my zajistíme
+          hosta, živý přenos i&nbsp;pracovní list.
         </p>
       </div>
+
+      <ul className="mt-6 flex flex-wrap gap-2 text-sm font-bold text-navy-900">
+        {[
+          "Odborník naživo ve třídě",
+          "Děti se ptají a samy pracují",
+          "Pracovní list ke každé hodině",
+          "Zhruba 40 minut, jedna vyučovací hodina",
+          "Záznam v archivu",
+        ].map((label) => (
+          <li key={label} className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5">
+            {label}
+          </li>
+        ))}
+      </ul>
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <div className="hidden grid-cols-[1.25fr_0.8fr_1.3fr_0.45fr] gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-[11px] font-black uppercase tracking-widest text-slate-500 md:grid">
